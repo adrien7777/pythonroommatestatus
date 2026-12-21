@@ -1,10 +1,47 @@
+import pytest, status
+from app import app
+
+@pytest.fixture
+def client(tmp_path, monkeypatch):
+    test_db = tmp_path / "test.db"
+    monkeypatch.setattr(status, "DB_PATH", test_db)
+    status.init_db()
+    return app.test_client()
+
+
+
 #Three Plain English Tests:
 
 #1. When a user submits a status, location, and reason, the server should respond
 #with a success code, and the status, location, and reason, should physically appear on the browser
 
+def test_page_saves (client):
+    new_data = {"status": "coding", "location": "richmond", "reason": "project"}
+    response = client.post("/", json=new_data)
+    assert response.status_code == 200
+    saved = client.get("/api/status").get_json()
+    assert "coding" in saved["status"] 
+    assert "richmond" in saved["status"] 
+    assert "project" in saved["status"] 
+    
+
 #2. When a user doesn't input one/all of the required fields, the server responds with an error code (400)
-#If the fields are partially inputted, they will not be saved nor will they appear  on the browser
+#If the fields are partially inputted, they will not be saved nor will they appear on the browser
+
+def test_missing_input (client):
+    new_data = {"status": "coding", "location": "richmond", "reason": "" }
+    response = client.post("/", json=new_data)
+    assert response.status_code == 400
+    saved = client.get("/api/status").get_json()
+    assert saved["status"] == None
 
 #3. When a user inputs too long of a field, the server should respond with error code 400,
 #and it should not save any results or appear in the browser
+
+def test_long_input (client):
+
+    new_data = {"status": "coding", "location": "richmond", "reason": "thisisareallylonginputthatislongerthantwentysixcharacters" }
+    response = client.post("/", json=new_data)
+    assert response.status_code == 400
+    saved = client.get("/api/status").get_json()
+    assert saved["status"] == None
