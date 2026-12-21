@@ -1,6 +1,7 @@
 from flask import Flask, request, render_template
-from status import set_status, check_status
+from status import set_status, check_status, init_db
 app = Flask(__name__)
+init_db()
 
 @app.route("/")
 def home_page():

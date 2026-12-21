@@ -5,6 +5,8 @@ import sqlite3
 
 from datetime import datetime
 
+DB_PATH = "status.db"
+
 #def set_status(status):
 #    with open("status.txt", "w", encoding="utf-8") as f:
 #        print()
@@ -20,7 +22,7 @@ from datetime import datetime
 #        return returned_status
 
 def set_status(status, location, reason):
-    conn = sqlite3.connect("status.db")
+    conn = sqlite3.connect(DB_PATH)
     cur = conn.cursor()
     time = datetime.now().isoformat(timespec="seconds")
     cur.execute("INSERT INTO status (status, location, time, reason) VALUES (?, ?, ?, ?)", (status,location, time, reason))
@@ -29,12 +31,21 @@ def set_status(status, location, reason):
     return time
 
 def check_status():
-    conn = sqlite3.connect("status.db")
+    conn = sqlite3.connect(DB_PATH)
     cur = conn.cursor()
     cur.execute("""SELECT * FROM status
                 ORDER BY time DESC
                 LIMIT 1""")
     return cur.fetchone()
+
+def init_db():
+    conn = sqlite3.connect(DB_PATH)
+    cur = conn.cursor()
+
+    cur.execute("CREATE TABLE IF NOT EXISTS status(status, location, time, reason)")
+
+    conn.commit()
+    conn.close()
 
 
 def main():
