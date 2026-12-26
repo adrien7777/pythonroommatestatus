@@ -1,5 +1,6 @@
 import pytest, status
 from app import app
+import logging
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
@@ -45,3 +46,46 @@ def test_long_input (client):
     assert response.status_code == 400
     saved = client.get("/api/status").get_json()
     assert saved["status"] == None
+
+#Four Bad Requests:
+
+def test_numerical_input (client):
+    new_data = {"status": 123, "location": 456, "reason": 789 }
+    response = client.post("/", json=new_data)
+    assert response.status_code == 400
+    saved = client.get("/api/status").get_json()
+    assert saved["status"] == None
+
+def test_no_JSON (client):
+    response = client.post("/", data="not json")
+    assert response.status_code == 400
+    saved = client.get("/api/status").get_json()
+    assert saved["status"] == None
+
+def test_empty_key(client):
+    new_data = {"status": "out", "location": "library"}
+    response = client.post("/", json=new_data)
+    assert response.status_code == 400
+    saved = client.get("/api/status").get_json()
+    assert saved["status"] == None
+
+def test_empty_object(client):
+    new_data = {}
+    response = client.post("/", json=new_data)
+    assert response.status_code == 400
+    saved = client.get("/api/status").get_json()
+    assert saved["status"] == None
+
+def test_list_input(client):
+    new_data = ["status", "location", "reason"]
+    response = client.post("/", json=new_data)
+    assert response.status_code == 400
+    saved = client.get("/api/status").get_json()
+    assert saved["status"] == None
+
+def test_order_is_logged(client, caplog):
+    caplog.set_level(logging.INFO)
+
+    client.post("/", json={"status": "Co", "location": "hom", "reason": "fun"})
+
+    assert "POST / 200" in caplog.text
