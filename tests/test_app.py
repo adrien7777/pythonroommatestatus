@@ -89,3 +89,31 @@ def test_order_is_logged(client, caplog):
     client.post("/", json={"status": "Co", "location": "hom", "reason": "fun"})
 
     assert "POST / 200" in caplog.text
+
+# ------------ Edge Cases ---------------
+
+def test_25_input(client):
+    new_data = {"status": "thisisexactly25characters", "location": "correct", "reason": "correct"}
+    response = client.post("/", json=new_data)
+    assert response.status_code == 200
+
+
+def test_26_input(client):
+    new_data = {"status": "thisisexactly26characters.", "location": "correct", "reason": "correct"}
+    response = client.post("/", json=new_data)
+    assert response.status_code == 400
+    assert response.get_json()["error"] == "Status, location, and reason are too long"
+
+def test_empty_menu(client):
+    response = client.get("/api/status")
+    assert response.status_code == 200
+    assert response.get_json() == {"status": None}
+
+def test_spaces_input(client):
+
+    new_data = {"status": "   ", "location": "Home", "reason": "Coding"}
+
+    response = client.post("/", json=new_data)
+
+    assert response.status_code == 400
+    assert response.get_json()["error"] == "Status, location, and reason are required"
