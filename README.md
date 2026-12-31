@@ -35,7 +35,7 @@ A project so that I won't get locked out again
 
 **Response: 200**
 ```json
-{"status": ["Code","Clifton","2026-12-27T22:18:55","Project"]}
+{"status": {"status": "...", "location": "...", "time": "...", "reason": "..."}}
 ```
 
 Returns `{"status": null}` if nothing has been saved yet.

@@ -40,7 +40,7 @@ form.addEventListener("submit",
         return;
     }
 
-    message.textContent = "Status returned successfully";
+    message.textContent = "Status saved successfully";
     message.classList.add('show');
     form.reset();
 

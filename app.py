@@ -32,7 +32,11 @@ def home_page():
 
 @app.route("/api/status")
 def get_status():
-    return {"status": check_status ()}
+    row = check_status()
+
+    if row is None:
+        return {"status": None}
+    return {"status": {"status": row[0], "location":row[1], "time": row[2], "reason":row[3]}}
 
 @app.post("/")
 def update_status():

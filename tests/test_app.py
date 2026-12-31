@@ -21,9 +21,9 @@ def test_page_saves (client):
     response = client.post("/", json=new_data)
     assert response.status_code == 200
     saved = client.get("/api/status").get_json()
-    assert "coding" in saved["status"] 
-    assert "richmond" in saved["status"] 
-    assert "project" in saved["status"] 
+    assert saved["status"]["status"] == "coding"
+    assert saved["status"]["location"] == "richmond"
+    assert saved["status"]["reason"] == "project"
     
 
 #2. When a user doesn't input one/all of the required fields, the server responds with an error code (400)
@@ -117,3 +117,11 @@ def test_spaces_input(client):
 
     assert response.status_code == 400
     assert response.get_json()["error"] == "Status, location, and reason are required"
+
+def test_status_labelled(client):
+    client.post("/", json={"status": "code", "location": "home", "reason": "work"})
+    new_data = client.get("/api/status").get_json()
+    assert new_data["status"]["status"] == "code"
+    assert new_data["status"]["location"] == "home"
+    assert new_data["status"]["reason"] == "work"
+    assert "time" in new_data["status"]
