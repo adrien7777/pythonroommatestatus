@@ -9,12 +9,7 @@ A project so that I won't get locked out again
 | GET | `/api/status` | Latest saved status as JSON |
 | POST | `/` | Save a new status (JSON body) |
 
-A Postman collection is in postman/A Postman collection is in | Method | Path | Description |
-| --- | --- | --- |
-| GET | `/` | Main page (HTML) showing the current status |
-| GET | `/api/status` | Latest saved status as JSON |
-| POST | `/` | Save a new status (JSON body) |
-postman/. Import it into Postman. base_url defaults to http://127.0.0.1:5000. If Flask prints a different address when it starts, change base_url in the collection's Variables tab.
+A Postman collection is in postman/. Import it into Postman. base_url defaults to http://127.0.0.1:5000. If Flask prints a different address when it starts, change base_url in the collection's Variables tab.
 
 ### POST /
 
