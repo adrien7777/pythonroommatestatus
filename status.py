@@ -33,10 +33,12 @@ def set_status(status, location, reason):
 def check_status():
     conn = sqlite3.connect(DB_PATH)
     cur = conn.cursor()
-    cur.execute("""SELECT * FROM status
+    cur.execute("""SELECT status, location, time, reason FROM status
                 ORDER BY time DESC
                 LIMIT 1""")
-    return cur.fetchone()
+    row = cur.fetchone()
+    conn.close()
+    return row
 
 def init_db():
     conn = sqlite3.connect(DB_PATH)
