@@ -125,3 +125,8 @@ def test_status_labelled(client):
     assert new_data["status"]["location"] == "home"
     assert new_data["status"]["reason"] == "work"
     assert "time" in new_data["status"]
+
+def test_spaces_stripped(client):
+    client.post("/", json={"status": "   coding   ", "location": "richmond", "reason": "work"})
+    new_data = client.get("/api/status").get_json()
+    assert new_data["status"]["status"] == "coding"
