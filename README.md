@@ -1,5 +1,26 @@
 # pythonroommatestatus
-A project so that I won't get locked out again
+
+A small Flask web app that lets my roommate know my current posted status, location, and reason, so whereabouts can be checked.
+
+## Features
+- JSON API (`GET /api/status`) returns labelled fields
+- Request logging (warnings for failed requests)
+- 15 pytest tests, plus a Postman collection
+- Server-side validation with clear error messages: rejects invalid JSON, non-text values, empty fields, and inputs over 25 characters; trims extra spaces before saving
+
+## Getting started
+
+1. Clone the repo:
+   `git clone https://github.com/adrien7777/pythonroommatestatus.git`
+2. Go into the folder:
+   `cd pythonroommatestatus`
+3. Create and activate a virtual environment:
+   `python3 -m venv venv` then `source venv/bin/activate`
+4. Install the requirements:
+   `pip install -r requirements.txt`
+5. Run the app:
+   `python app.py`   <- or the flask command, whichever is right
+6. Open http://127.0.0.1:5000 in your browser.
 
 ## API 
 
@@ -45,3 +66,9 @@ Returns `{"status": null}` if nothing has been saved yet.
 ### Logging
 
 Every request is logged to `logs/apps.log` (method, path, status code. Errors (4##/5##) are logged at WARNING while request bodies are not logged for privacy).
+
+## Testing 
+
+Run the test suite (15 tests) from the project folder with the virtual environment active: `pytest`
+
+A Postman collection is in `postman/`. Import it into Postman and set `base_url` to your Flask address (default is `http://127.0.0.1:5000`).
